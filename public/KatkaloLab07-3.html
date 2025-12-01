@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <title>Анкета</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .form-container {
+            width: 100%;
+            max-width: 700px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #e0f2f7; 
+        }
+        caption {
+            font-size: 24px;
+            font-weight: bold;
+            color: red;
+            padding: 10px;
+            text-align: center;
+            background-color: #fff;
+        }
+        td {
+            padding: 8px;
+            border: 1px solid #005f73; 
+            vertical-align: top; 
+        }
+        .col-index {
+            width: 5%;
+            text-align: center;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+        .col-label {
+            width: 35%;
+            font-weight: normal;
+            vertical-align: middle;
+        }
+        .col-input {
+            width: 60%;
+        }
+        input[type="text"] {
+            width: calc(100% - 10px);
+            padding: 5px;
+            border: 1px solid #aaa;
+            box-sizing: border-box;
+        }
+        .interest-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3px; 
+        }
+        .interest-item span {
+            width: 20px;
+            flex-shrink: 0;
+            padding-right: 5px;
+            text-align: right;
+        }
+        .interest-item input {
+            flex-grow: 1;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+        .button-row td {
+            background-color: #fff;
+            text-align: center;
+            padding: 15px;
+            border: 1px solid #005f73;
+        }
+        .button-row input {
+            padding: 8px 20px;
+            margin: 0 10px;
+            cursor: pointer;
+            border: 1px solid #555;
+            background-color: #ddd;
+        }
+        .submit-btn {
+             background-color: #b3e5fc; 
+             border: 1px solid #005f73;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <form action="https://httpbin.org/post" method="POST" target="_blank">
+            
+            <table>
+                <caption>Анкета</caption>
+                
+                <tr>
+                    <td class="col-index">1.</td>
+                    <td class="col-label">Прізвище</td>
+                    <td class="col-input"><input type="text" name="surname" required></td>
+                </tr>
+                <tr>
+                    <td class="col-index">2.</td>
+                    <td class="col-label">Ім'я, по батькові</td>
+                    <td class="col-input"><input type="text" name="full_name" required></td>
+                </tr>
+                <tr>
+                    <td class="col-index">3.</td>
+                    <td class="col-label">Число і рік народження</td>
+                    <td class="col-input"><input type="text" name="birth_date" placeholder="ДД.ММ.РРРР" required></td>
+                </tr>
+                <tr>
+                    <td class="col-index">4.</td>
+                    <td class="col-label">Домашня адреса</td>
+                    <td class="col-input"><input type="text" name="address" required></td>
+                </tr>
+                <tr>
+                    <td class="col-index">5.</td>
+                    <td class="col-label">Місце навчання (роботи)</td>
+                    <td class="col-input"><input type="text" name="work_study_place"></td>
+                </tr>
+                <tr>
+                    <td class="col-index">6.</td>
+                    <td class="col-label">Домашній (робочий) телефон</td>
+                    <td class="col-input"><input type="text" name="phone"></td>
+                </tr>
+                <tr>
+                    <td class="col-index">7.</td>
+                    <td class="col-label">E-mail</td>
+                    <td class="col-input"><input type="text" name="email"></td>
+                </tr>
+
+                <tr>
+                    <td class="col-index">8.</td>
+                    <td class="col-label">Область наукових інтересів</td>
+                    <td class="col-input">
+                        <div class="interest-item"><span>1.</span> <input type="text" name="interest_1"></div>
+                        <div class="interest-item"><span>2.</span> <input type="text" name="interest_2"></div>
+                        <div class="interest-item"><span>3.</span> <input type="text" name="interest_3"></div>
+                        <div class="interest-item"><span>4.</span> <input type="text" name="interest_4"></div>
+                        <div class="interest-item"><span>5.</span> <input type="text" name="interest_5"></div>
+                        <div class="interest-item"><span>6.</span> <input type="text" name="interest_6"></div>
+                    </td>
+                </tr>
+
+                <tr class="button-row">
+                    <td colspan="3">
+                        <input type="reset" value="Відмінити введення">
+                        
+                        <input type="submit" 
+                               value="Надіслати дані та перейти до 2 етапу реєстрації" 
+                               class="submit-btn" 
+                               name="send_data">
+                    </td>
+                </tr>
+            </table>
+
+        </form>
+    </div>
+
+</body>
+</html>

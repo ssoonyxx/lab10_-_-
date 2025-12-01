@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <title>Форма замовлення товару</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .order-form-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #1877f2;
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-top: 5px;
+        }
+        select[multiple] {
+            min-height: 120px;
+        }
+        .radio-group, .checkbox-group {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            background-color: #f9f9f9;
+        }
+        .radio-group label, .checkbox-group label {
+            font-weight: normal;
+            display: inline-block;
+            margin-right: 20px;
+            margin-top: 0;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .button-group input[type="submit"] {
+            padding: 12px 25px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .button-group input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="order-form-container">
+        <h2>Форма замовлення та оплати</h2>
+        
+        <form action="https://httpbin.org/post" method="POST" target="_blank">
+            
+            <label for="bank_account">Номер банківського рахунку (IBAN):</label>
+            <input 
+                type="text" 
+                id="bank_account" 
+                name="bank_account" 
+                placeholder="UA00000000000000000000000000" 
+                maxlength="29" 
+                required>
+
+            <label for="personal_id">Особистий ідентифікаційний номер:</label>
+            <input 
+                type="text" 
+                id="personal_id" 
+                name="personal_id" 
+                placeholder="10-значний номер" 
+                maxlength="10" 
+                required>
+
+            <label for="products">Оберіть товари для замовлення:</label>
+            <select name="products[]" id="products" multiple required>
+                <option value="laptop">Ноутбук "Pro"</option>
+                <option value="monitor">Монітор "UltraWide"</option>
+                <option value="keyboard">Механічна клавіатура</option>
+                <option value="mouse">Бездротова миша</option>
+                <option value="webcam">Вебкамера HD</option>
+                <option value="printer">Багатофункціональний принтер</option>
+            </select>
+            
+            <label>Оберіть вид оплати:</label>
+            <div class="radio-group">
+                <input type="radio" id="payment_cash" name="payment_method" value="cash" required checked>
+                <label for="payment_cash">Готівковий розрахунок</label>
+                
+                <input type="radio" id="payment_card" name="payment_method" value="card">
+                <label for="payment_card">Безготівковий розрахунок</label>
+            </div>
+
+            <label>Додаткова інформація у відповіді:</label>
+            <div class="checkbox-group">
+                <input type="checkbox" id="info_balance" name="additional_info[]" value="balance">
+                <label for="info_balance">Дані про залишки на рахунку</label><br>
+                
+                <input type="checkbox" id="info_payments" name="additional_info[]" value="payments">
+                <label for="info_payments">Список останніх виплат по рахунку</label>
+            </div>
+
+            <label for="comments">Коментар до замовлення:</label>
+            <textarea 
+                id="comments" 
+                name="comments" 
+                rows="4" 
+                placeholder="Введіть будь-які додаткові інструкції або запитання тут."></textarea>
+
+            <div class="button-group">
+                <input type="submit" value="Оформити Замовлення">
+            </div>
+            
+        </form>
+    </div>
+
+</body>
+</html>

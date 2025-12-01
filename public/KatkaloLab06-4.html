@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Інтерактивна графічна карта</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f9fc;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 { color: #0a4f63; }
+  p { max-width: 600px; margin: 10px auto 20px; color: #333; }
+  img {
+    width: 581px;
+    height: 342px;
+    border-radius: 8px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  }
+  footer {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+  <h1>Інтерактивна графічна карта</h1>
+  <p>Натисніть на фігуру — і перейдіть до відповідного розділу сайту:</p>
+
+  <img src="images\picture4.jpg" alt="Карта з трьома фігурами"
+       usemap="#mapShapes">
+
+  <map name="mapShapes">
+    <area shape="rect"
+          coords="160,240,520,310"
+          href="KatkaloLab06-3.html"
+          alt="Моя Батьківщина"
+          title="Перейти на сторінку 'Моя Батьківщина'">
+
+    <area shape="circle"
+          coords="460,100,75"
+          href="KatkaloLab05-3.html"
+          alt="Посилання"
+          title="Перейти на сторінку 'Мої гіперпосилання'">
+
+    <area shape="poly"
+          coords="10,30,230,30,60,230"
+          href="KatkaloLab01-9.htm"
+          alt="Про мене"
+          title="Перейти на сторінку 'Про мене'">
+  </map>
+
+</body>
+</html>

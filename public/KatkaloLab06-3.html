@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Моя Батьківщина</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background: #f7f9fb;
+    padding: 30px;
+  }
+  h1 {
+    text-align: center;
+    color: #0b4f6c;
+    margin-bottom: 20px;
+  }
+  p {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    text-align: justify;
+    color: #333;
+  }
+  .gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+  }
+  .card {
+    position: relative;
+    width: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+  }
+  .card:hover {
+    transform: scale(1.03);
+  }
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .tooltip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  .card:hover .tooltip {
+    transform: translateY(0%);
+  }
+  .caption {
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  .desc {
+    font-size: 0.9rem;
+  }
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+  <h1>Моя Батьківщина</h1>
+  <p>Полтава - це місто з особливою душею, де поєднуються давня історія, українські традиції та спокійна краса природи.</p>
+  <p>Вона відома своїми затишними вулицями, ароматом свіжих пиріжків і щирими людьми, які завжди готові допомогти.</p>
+  <p>Полтава - це колиска української культури: тут народжувалися пісні, легенди й славетні імена, що прославили Україну.</p>
+
+  <div class="gallery">
+    <div class="card">
+      <img src="images/picture1.jpg" alt="Центр міста">
+      <div class="tooltip">
+        <div class="caption">Центр міста</div>
+        <div class="desc">Головна площа — Корпусний сад, біла ротонда.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/picture2.jpg" alt="Нічне місто">
+      <div class="tooltip">
+        <div class="caption">Нічне місто</div>
+        <div class="desc">Затишні полтавські вулички вночі.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/picture3.jpg" alt="Культурна спадщина">
+      <div class="tooltip">
+        <div class="caption">Культурна спадщина</div>
+        <div class="desc">Пам’ятник Івану Котляревському або музей-садиба Котляревського.</div>
+      </div>
+    </div>
+  </div>
+  
+</body>
+</html>

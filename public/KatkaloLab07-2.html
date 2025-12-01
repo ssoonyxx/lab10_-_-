@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <title>Форма</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center; 
+            align-items: flex-start; 
+            min-height: 100vh;
+            margin: 20px 0; 
+        }
+        .form-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 20px 0;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"],
+        input[type="password"],
+        textarea,
+        select,
+        input[type="file"] {
+            width: calc(100% - 20px); /* Враховуємо padding */
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Важливо для правильної ширини */
+        }
+        textarea {
+            resize: vertical;
+        }
+        .checkbox-group, .radio-group {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px dashed #e0e0e0;
+            border-radius: 4px;
+        }
+        .control-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .control-group input[type="submit"],
+        .control-group input[type="reset"],
+        .control-group input[type="button"] {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 0 5px;
+            transition: background-color 0.3s ease;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        input[type="reset"] {
+            background-color: #f44336;
+            color: white;
+        }
+        input[type="reset"]:hover {
+            background-color: #da190b;
+        }
+        input[type="button"] {
+            background-color: #2196F3;
+            color: white;
+        }
+        input[type="button"]:hover {
+            background-color: #0b7dda;
+        }
+        .radio-item, .checkbox-item {
+            margin-bottom: 8px;
+        }
+    </style>
+    <script>
+        function showDateAlert() {
+            alert('Сьогоднішня дата та час: ' + new Date().toLocaleString('uk-UA'));
+        }
+    </script>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Реєстраційна форма</h2>
+        
+        <form action="https://httpbin.org/post" method="POST" target="_blank">
+            
+            <label for="username">Ім'я користувача</label>
+            <input 
+                type="text" 
+                id="username"
+                name="username" 
+                placeholder="Введіть ваше ім'я"
+                size="25" 
+                maxlength="50">
+
+            <label for="userpassword">Пароль</label>
+            <input 
+                type="password" 
+                id="userpassword"
+                name="userpassword" 
+                placeholder="Введіть пароль"
+                size="10" 
+                maxlength="20">
+
+            <label for="comment">Ваш коментар</label>
+            <textarea 
+                name="comment" 
+                id="comment"
+                cols="40" 
+                rows="5"
+                placeholder="Введіть ваш коментар тут..."></textarea>
+
+            <label for="country">Оберіть країну</label>
+            <select name="country" id="country" size="1">
+                <option value="ukraine" selected>Україна</option>
+                <option value="poland">Польща</option>
+                <option value="germany">Німеччина</option>
+                <option value="usa">США</option>
+            </select>
+            
+            <label>Ваші інтереси (можна декілька):</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="int_prog" name="interest[]" value="programming" checked> 
+                    <label for="int_prog" style="display:inline; font-weight:normal;">Програмування</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="int_design" name="interest[]" value="design"> 
+                    <label for="int_design" style="display:inline; font-weight:normal;">Веб-дизайн</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="int_marketing" name="interest[]" value="marketing"> 
+                    <label for="int_marketing" style="display:inline; font-weight:normal;">Маркетинг</label>
+                </div>
+            </div>
+
+            <label>Ваша стать (оберіть одне):</label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" id="gender_male" name="gender" value="male" checked> 
+                    <label for="gender_male" style="display:inline; font-weight:normal;">Чоловіча</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" id="gender_female" name="gender" value="female"> 
+                    <label for="gender_female" style="display:inline; font-weight:normal;">Жіноча</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" id="gender_other" name="gender" value="other"> 
+                    <label for="gender_other" style="display:inline; font-weight:normal;">Інша</label>
+                </div>
+            </div>
+
+            <label for="userfile">Завантажити файл (резюме)</label>
+            <input type="file" id="userfile" name="userfile" accept=".pdf,.docx">
+
+            <hr>
+
+            <div class="control-group">
+                
+                <input 
+                    type="button" 
+                    value="Дата & час" 
+                    onclick="showDateAlert()">
+                
+                <input 
+                    type="reset" 
+                    value="СКАСУВАТИ"
+                    name="reset_btn">
+                
+                <input 
+                    type="submit" 
+                    value="ВІДПРАВИТИ"
+                    name="submit_btn">
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>

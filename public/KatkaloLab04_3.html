@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <META charset="utf-8">
+  <META name="lab4" content="Рядки із текстом, що біжить вертикально">
+  <TITLE>KatkaloLab04_3</TITLE>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .stripe {
+      height: 140px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center; /* центрування по горизонталі */
+      align-items: center;     /* центрування по вертикалі */
+      padding: 8px 10px;
+      box-sizing: border-box;
+    }
+    .vbox {
+      display: inline-block;
+    }
+    .pic {
+      width: 56px;
+      height: 56px;
+      margin: 0 8px;
+      vertical-align: middle;
+      display: inline-block;
+    }
+    .text-runner {
+      font-size: 24px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    /* 1. Коливання вгору-вниз */
+    .bg1 { background: linear-gradient(#fff2cc,#ffe7a7); }
+    @keyframes bob {
+      0%   { transform: translateY(-20%); }
+      50%  { transform: translateY(20%); }
+      100% { transform: translateY(-20%); }
+    }
+    .bob { animation: bob 3s ease-in-out infinite; }
+    /* 2. Знизу вгору з повторенням */
+    .bg2 { background: linear-gradient(#d9f0ff,#bfe8ff); }
+    @keyframes up-loop {
+      0%   { transform: translateY(100%); }
+      100% { transform: translateY(-100%); }
+    }
+    .up-loop { animation: up-loop 8s linear infinite; }
+    /* 3. Згори вниз і зупинка */
+    .bg3 { background: linear-gradient(#eaffea,#c8ffc8); }
+    @keyframes down-stop {
+      0%   { transform: translateY(-120%); }
+      100% { transform: translateY(0%); }
+    }
+    .down-stop { animation: down-stop 6s ease-out forwards; }
+    /* 4–5. Затримки */
+    .bg4 { background: linear-gradient(#ffdfe6,#ffc2d6); }
+    .bg5 { background: linear-gradient(#f0e6ff,#dfcfff); }
+    .vert-move { animation: up-loop 7s linear infinite; }
+    .delayA { animation-delay: 0s; }
+    .delayB { animation-delay: 2s; }
+    .style1 {
+      color: #b91c1c;
+      font-weight: bold;
+      font-family: "Georgia", serif;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .style2 {
+      color: #0c4a6e;
+      font-style: italic;
+      font-family: "Courier New", monospace;
+      background: rgba(255,255,255,0.6);
+    }
+    .style3 {
+      color: #065f46;
+      text-decoration: underline double #065f46;
+      letter-spacing: 2px;
+      font-family: "Tahoma", sans-serif;
+    }
+    .style4 {
+      color: #7f1d1d;
+      font-variant: small-caps;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+    .style5 {
+      color: #5b21b6;
+      font-family: "Comic Sans MS", cursive;
+      font-size: 26px;
+      transform: rotate(-2deg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Текст + іконки коливаються -->
+  <div class="stripe bg1">
+    <div class="vbox bob">
+      <div class="text-runner style1">Текст та рисунки у рядку коливаються.</div>
+      <svg class="pic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffb347"/></svg>
+      <svg class="pic" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ff6961"/></svg>
+    </div>
+  </div>
+
+  <!-- 2. Текст + іконки рухаються знизу вгору -->
+  <div class="stripe bg2">
+    <div class="vbox up-loop" style="display:flex; align-items:center;">
+      <div class="text-runner style2">Послідовність тексту та рисунків пробігає знизу до гори та з’являється знову.</div>
+      <svg class="pic" viewBox="0 0 24 24"><polygon points="12,2 22,22 2,22" fill="#8ecae6"/></svg>
+      <svg class="pic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6" fill="#219ebc"/></svg>
+      <svg class="pic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="#023047"/></svg>
+    </div>
+  </div>
+
+  <!-- 3. Текст + іконки рухаються згори вниз і зупиняються -->
+  <div class="stripe bg3">
+    <div class="vbox down-stop" style="display:flex; align-items:center;">
+      <div class="text-runner style3">Послідовність тексту та рисунків пробігає згори до низу із зупинкою у границі області.</div>
+      <svg class="pic" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="6" fill="#60a5fa"/></svg>
+      <svg class="pic" viewBox="0 0 24 24"><path d="M2 20 L12 4 L22 20 Z" fill="#3b82f6"/></svg>
+    </div>
+  </div>
+
+  <!-- 4. Без затримки -->
+  <div class="stripe bg4">
+    <div class="vbox vert-move delayA" style="display:flex; align-items:center;">
+      <div class="text-runner style4">Рядок 4 — рух без затримки.</div>
+      <svg class="pic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#ff7ab6"/></svg>
+    </div>
+  </div>
+
+  <!-- 5. Із затримкою -->
+  <div class="stripe bg5">
+    <div class="vbox vert-move delayB" style="display:flex; align-items:center;">
+      <div class="text-runner style5">Рядок 5 — з затримкою.</div>
+      <svg class="pic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#a78bfa"/></svg>
+    </div>
+  </div>
+
+</body>
+</html>

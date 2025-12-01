@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>09-3</title>
+    
+    <style>
+        .section-title {
+            color: #0056b3; 
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 25px;
+            border-bottom: 3px double #0056b3;
+            padding-bottom: 5px;
+        }
+
+        .highlight-text {
+            color: #28a745; 
+            font-style: italic;
+            background-color: #e2ffed;
+            padding: 2px 4px;
+        }
+        
+        .menu {
+            list-style: none; 
+            padding: 0;
+            margin: 0;
+            background-color: #f8f8f8; 
+            border-bottom: 1px solid #ddd;
+            display: flex;
+        }
+
+        .menu a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none; 
+            color: #333;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .menu a:hover {
+            background-color: #e0e0e0;
+            color: #000;
+        }
+
+        .small {
+            font-size: 12px; 
+            color: #6c757d; 
+            font-family: Arial, sans-serif;
+            margin-top: 20px;
+            padding: 5px 0;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            margin: 0 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="menu">
+        <li><a href="#">Головна</a></li>
+        <li><a href="#">Проекти</a></li>
+        <li><a href="#">Контакти</a></li>
+        <li><a href="#">Архів</a></li>
+    </ul>
+
+    <h1 style="text-align: center;">Cтильові класи у HTML</h1>
+
+    <h2 class="section-title">Стильові класи - ключ до гнучкості та повторного використання в CSS</h2>
+    
+    <p>
+        Стильові класи (CSS-класи) є одним із найпотужніших інструментів у каскадних таблицях стилів. Вони дозволяють веб-розробнику вийти за межі стандартного оформлення, прив'язаного до конкретних HTML-тегів, і створити <span class="highlight-text">гнучку, багаторазово використовувану систему дизайну</span>.
+    </p>
+
+    <h3 class="section-title" style="font-size: 20px;">Універсальність та специфічність</h3>
+
+    <p>
+        На відміну від стилів, які застосовуються безпосередньо до тегу (наприклад, p { color: blue; }), класи можуть бути застосовані до будь-якого елемента. Наприклад, клас .highlight-text використовується для виділення тексту в абзаці (p) та у заголовку (h3). Ця властивість забезпечує <span class="highlight-text">стильову єдність</span> незалежно від типу елемента.
+    </p>
+
+    <p>
+        Класи, такі як .menu, дозволяють створювати складні структури (наприклад, навігаційні панелі) і застосовувати до них великий набір правил оформлення, що робить код легким для читання та підтримки.
+    </p>
+
+    <p>
+        Таким чином, CSS-класи є наріжним каменем сучасного веб-дизайну, значно спрощуючи підтримку і масштабування коду.
+    </p>
+    
+    <footer>
+        <p class="small">
+            &copy; 2025 Лабораторна робота №9. Виконала: Катькало С.О.
+        </p>
+        
+        <p class="small">
+            Адреса поточної сторінки: http://127.0.0.1:5500/KatkaloLab09-3.html.
+        </p>
+    </footer>
+
+</body>
+</html>
