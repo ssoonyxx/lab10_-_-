@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота №15</title>
+    <style>
+        body { 
+        font-family: sans-serif; 
+        line-height: 1.6; 
+        padding: 20px; 
+        background-color: #f4f4f4; 
+        }
+        .container { 
+        background: white; 
+        padding: 20px; 
+        border-radius: 8px; 
+        box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+        }
+        h2 { 
+        color: #2c3e50; 
+        border-bottom: 2px solid #3498db; 
+        padding-bottom: 5px; 
+        }
+        .result-box { 
+        background: #e8f4fd; 
+        padding: 10px; 
+        border-left: 5px solid #3498db; 
+        margin-bottom: 20px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Практика роботи з умовними конструкціями, циклами в мові програмування JavaScript.</h1>
+
+    <h2>Завдання 1: прості числа від 0 до 100</h2>
+    <div id="task1" class="result-box"></div>
+
+    <h2>Завдання 2: класифікація чисел (0-10)</h2>
+    <div id="task2" class="result-box"></div>
+
+    <h2>Завдання 3: циклічне ділення (10000 / 2)</h2>
+    <div id="task3" class="result-box"></div>
+
+    <p><em>Інші завдання з'являться у вигляді вікон prompt та alert.</em></p>
+</div>
+
+<script>
+    const task1Div = document.getElementById('task1');
+    let n = 2;
+    let primeNumbers = [];
+
+    while (n <= 100) {
+        let isPrime = true;
+        let j = 2;
+        while (j <= Math.sqrt(n)) {
+            if (n % j === 0) {
+                isPrime = false;
+                break;
+            }
+            j++;
+        }
+        if (isPrime) primeNumbers.push(n);
+        n++;
+    }
+    task1Div.textContent = "Прості числа: " + primeNumbers.join(", ");
+
+    const task2Div = document.getElementById('task2');
+    let i = 0;
+    do {
+        let text = "";
+        if (i === 0) text = i + " – це нуль";
+        else if (i % 2 === 0) text = i + " – парне число";
+        else text = i + " – непарне число";
+        
+        task2Div.innerHTML += text + "<br>";
+        i++;
+    } while (i <= 10);
+
+    let numb = 10000;
+    let counter = 0;
+    while (numb >= 50) {
+        numb /= 2;
+        counter++;
+    }
+    let result = numb;
+    console.log("Результат ділення:", result); 
+    console.log("Кількість ітерацій:", counter);
+    document.getElementById('task3').innerHTML = `Результат: ${result}, ітерацій: ${counter} (продубльовано у консолі F12)`;
+
+    let tc = prompt("Введіть температуру в градусах Цельсія:");
+    if (tc !== null) {
+        let tf = (9/5) * parseFloat(tc) + 32;
+        alert(tc + "°C дорівнює " + tf.toFixed(2) + "°F");
+    }
+
+    let month = prompt("Введіть номер місяця (1-12):");
+    if (month) {
+        let m = parseInt(month);
+        let season, monthName;
+        
+        if (m == 12 || m == 1 || m == 2) season = "Зима";
+        else if (m >= 3 && m <= 5) season = "Весна";
+        else if (m >= 6 && m <= 8) season = "Літо";
+        else if (m >= 9 && m <= 11) season = "Осінь";
+        else season = "невідома пора";
+
+        const months = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
+        monthName = months[m-1] || "помилка";
+        
+        alert("Місяць: " + monthName + ", пора року: " + season);
+    }
+
+    let dayNum = prompt("Введіть число від 1 до 7 для визначення дня тижня:");
+    const days = ["Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота", "Неділя"];
+    if (dayNum >= 1 && dayNum <= 7) {
+        document.write("<p><strong>Обраний день тижня:</strong> " + days[dayNum - 1] + "</p>");
+    } else {
+        document.write("<p style='color:red;'>Помилка: введено некоректне число дня тижня.</p>");
+    }
+
+</script>
+
+</body>
+</html>

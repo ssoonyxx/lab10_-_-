@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 2 - Адаптивний макет Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Оновлені Стилі для 100% Висоти та Рамок */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-block {
+            min-height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Забезпечення рівної висоти колонок у ряду та рамки */
+        .row {
+            display: flex;
+            flex-wrap: wrap; 
+        }
+        
+        .block-col {
+            border: 1px solid lightgray; /* Вимога: рамка 1px сірого/світло-сірого кольору */
+            padding: 30px 15px; 
+            text-align: center;
+            font-size: 4em; 
+            font-weight: bold;
+            color: white;
+            min-height: 200px; /* Мінімальна висота для демонстрації */
+            /* Flexbox для вертикального вирівнювання вмісту */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Вимога: колір блоків вибирати відповідно неведеного зразку */
+        .block-1 { background-color: #1E6BEB; } /* Синій */
+        .block-2 { background-color: #F8D02E; } /* Жовтий */
+        .block-3 { background-color: #C82838; } /* Червоний */
+    </style>
+</head>
+<body>
+    <div class="container-fluid main-block">
+        <div class="row">
+            <div class="block-col block-1 col-12 col-sm-12 col-md-8 col-lg-6">#1</div>
+            
+            <div class="block-col block-2 col-12 col-sm-6 col-md-4 col-lg-3">#2</div>
+            
+            <div class="block-col block-3 col-12 col-sm-6 col-md-12 col-lg-3">#3</div>
+        </div>
+    </div>
+</body>
+</html>

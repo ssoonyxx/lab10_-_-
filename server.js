@@ -17,9 +17,8 @@ app.use(express.static('public'));
 
 // Роут для головної сторінки: http://localhost:3000/
 app.get('/1-2', (req, res) => {
-    // Відправляємо файл index.html
-    res.sendFile(path.join(__dirname, 'public', 'lab1-2.htm'));
-    console.log('Запит отримано: сторінка (lab1-2.htm)');
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab1-2.htm'));
+    console.log('Запит отримано: сторінка (KatkaloLab1-2.htm)');
 });
 
 app.get('/3_3', (req, res) => {
@@ -118,8 +117,53 @@ app.get('/9_3', (req, res) => {
 });
 
 app.get('/10', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'lab10.html'));
-    console.log('Запит отримано: сторінка (lab10.html)');
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab10.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab10.html)');
+});
+
+app.get('/11_1', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab11_1.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab11_1.html)');
+});
+
+app.get('/11_2', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab11_2.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab11_2.html)');
+});
+
+app.get('/11_3', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab11_3.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab11_3.html)');
+});
+
+app.get('/12', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab12.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab12.html)');
+});
+
+app.get('/13', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab13.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab13.html)');
+});
+
+app.get('/14_1', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab14_1.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab14_1.html)');
+});
+
+app.get('/14_2', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab14_2.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab14_2.html)');
+});
+
+app.get('/15', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab15.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab15.html)');
+});
+
+app.get('/16', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'KatkaloLab16.html'));
+    console.log('Запит отримано: сторінка (KatkaloLab16.html)');
 });
 
 // 5. Запуск Сервера
@@ -128,5 +172,5 @@ app.listen(PORT, () => {
     console.log(`Додаток доступний за адресою: http://localhost:${PORT}`);
     console.log(`Перевірте роути:`);
     console.log(`  - Головна: http://localhost:${PORT}/`);
-    console.log(`  - Про нас: http://localhost:${PORT}/about`);
+    //console.log(`  - Про нас: http://localhost:${PORT}/about`);
 });

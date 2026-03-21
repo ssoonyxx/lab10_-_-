@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1 - Адаптивна розмітка Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .main-block {
+            min-height: 100%;
+            width: 100%;
+            display: flex; 
+            flex-direction: column;
+        }
+
+        .row > div {
+            border: 1px solid lightgray; 
+            padding: 15px; 
+            text-align: center;
+            font-weight: bold;
+            min-height: 50px; 
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap; 
+        }
+
+        .header-left { background-color: #F8E0B0; color: black; }
+        .header-right { background-color: white; color: red; } 
+        .menu-left { background-color: white; color: black; }
+        .content-main { background-color: white; color: black; }
+        .menu-right { background-color: white; color: black; }
+        .footer-left { background-color: white; color: blue; }
+        .footer-right { background-color: #F8E0B0; color: black; } 
+
+        /* 2. Ширина 992px - 1199px (md) */
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            /* Шапка */
+            .header-left { background-color: white !important; }
+            .header-right { background-color: #F8B0C1 !important; color: black !important; }
+            /* Середня частина (рожевий фон) */
+            .content-main { background-color: #F8B0C1 !important; color: black !important; }
+            .menu-left, .menu-right, .footer-right { background-color: #ffffff !important; color: black !important; }
+            /* Підвал (рожевий фон) */
+            .footer-left { background-color: #F8B0C1 !important; color: black !important; }
+        }
+
+        /* 3. Ширина 768px - 991px (sm) */
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            /* Шапка (білий фон) */
+            .header-left, .header-right { background-color: white !important; color: black !important; }
+            /* Меню (фіолетовий фон), Контент (білий фон) */
+            .menu-left, .menu-right { background-color: #F5B0F8 !important; color: black !important; }
+            .content-main { background-color: white !important; color: black !important; }
+            /* Підвал (білий фон) */
+            .footer-left, .footer-right { background-color: white !important; color: black !important; }
+        }
+
+        /* 4. Ширина <= 767px (xs) */
+        @media (max-width: 767.98px) {
+            /* Всі блоки по 12 колон, білий фон, зелений текст */
+            .header-left, .header-right, .menu-left, .content-main, .menu-right, .footer-left, .footer-right {
+                background-color: white !important; 
+                color: green !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid main-block"> 
+        <div class="row">
+            <div class="header-left col-12 col-sm-5 col-md-4 col-lg-9">Ліва частина шапки</div>
+            
+            <div class="header-right col-12 col-sm-7 col-md-8 col-lg-3">Права частина шапки</div>
+        </div>
+
+        <div class="row">
+            <div class="menu-left col-12 col-sm-12 col-md-2 col-lg-2">Ліве меню</div>
+            
+            <div class="content-main col-12 col-sm-12 col-md-8 col-lg-8">Контент</div>
+            
+            <div class="menu-right col-12 col-sm-12 col-md-2 col-lg-2">Праве меню</div>
+        </div>
+
+        <div class="row">
+            <div class="footer-left col-12 col-sm-6 col-md-5 col-lg-4">Ліва частина підвалу</div>
+            
+            <div class="footer-right col-12 col-sm-6 col-md-7 col-lg-8">Права частина підвалу</div>
+        </div>
+    </div>
+</body>
+</html>
